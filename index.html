@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CandyBay</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://i.postimg.cc/9MWYmYBp/image.png') center/cover no-repeat fixed;
+    color: white;
+    overflow-x: hidden;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    transform: scale(1.12);
+    transform-origin: top center;
+  }
+
+  /* MAIN WRAPPER */
+  .page {
+    display: none;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .active {
+    display: block;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* TITLE */
+  .title {
+    text-align: center;
+    font-size: 5rem;
+    font-weight: 900;
+    margin-top: 50px;
+    letter-spacing: 10px;
+    transform: scaleX(1.3);
+    background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: rainbow 6s linear infinite;
+    text-shadow: 0 0 30px rgba(255,255,255,0.8);
+  }
+
+  @keyframes rainbow { 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+
+  /* BUTTONS */
+  .nav {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .btn {
+    padding: 20px 40px;
+    border-radius: 18px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 400% 400%;
+    animation: rainbow 6s linear infinite;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    transition: 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.15) rotate(1deg);
+    box-shadow: 0 0 35px rgba(255,255,255,0.9);
+  }
+
+  .btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.4);
+  }
+
+  .shop-btn { background: pink; color: black; }
+  .faq-btn { background: yellow; color: black; }
+
+  /* SHOP PAGE */
+  .shop-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 20px;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    transform: translateX(-100%);
+    animation: slideBar 0.7s ease forwards;
+    z-index: 20;
+  }
+
+  @keyframes slideBar {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .category {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .category:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+
+  .products {
+    padding: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #333;
+    transition: 0.3s;
+  }
+
+  .card:hover { transform: scale(1.05); border-color: #ffcc33; }
+
+  .card img { width: 100%; border-radius: 10px; }
+
+  .card button {
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #ffcc33;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* FAQ */
+  .faq-box {
+    width: 70%;
+    margin: 80px auto;
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 20px;
+  }
+
+  .candy-window {
+    position: fixed;
+    top: -200px;
+    right: -250px;
+    transform: scale(0.55);
+    opacity: 0;
+    width: 240px;
+    height: 240px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideDiag 1.3s ease forwards;
+    z-index: 999;
+  }
+
+  @keyframes slideDiag {
+    0% { top: -220px; right: -260px; opacity: 0; transform: scale(0.45); }
+    60% { top: 40px; right: 40px; opacity: 1; transform: scale(0.65); }
+    100% { top: 100px; right: 60px; opacity: 1; transform: scale(0.55); }
+  }
+
+  .candy-logo {
+    width: 80%;
+    animation: spinLogo 12s linear infinite;
+  }
+
+  @keyframes spinLogo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div id="main" class="page active">
+  <div class="title">CANDYBAY</div>
+  <div class="nav">
+    <button class="btn shop-btn" onclick="openPage('shop')">SHOP</button>
+    <button class="btn faq-btn" onclick="openPage('faq')">FAQ</button>
+  </div>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shop" class="page">
+  <div class="title">CANDYBAY SHOP</div>
+
+  <div class="shop-bar">
+    <div class="category">Candy</div>
+    <div class="category">Chocolate</div>
+    <div class="category">Snacks</div>
+    <div class="category">Drinks</div>
+    <div class="category">Bundles</div>
+  </div>
+
+  <div class="products">
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Candy pack</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Sugar Box</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Choco Mix</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Gummy Bag</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Sour Pack</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+  </div>
+</div>
+
+<!-- FAQ PAGE -->
+<div id="faq" class="page">
+  <div class="title">FAQ</div>
+
+  <div class="faq-box">
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Q:</strong> How can i know the price<br><strong>A:</strong> email us and tell us about the price "where to email us?" exactly thats an good question so first go to the 2 categoryes or any and press buy after the site is gonna redirect you to an page and tell us about the product price.</p>
+
+    <p><strong>Q:</strong> Do you ship worldwide?<br><strong>A:</strong> Yes we ship everywhere.</p>
+
+    <p><strong>Q:</strong> Are products fresh?<br><strong>A:</strong> Always theyre never touched or used.</p>
+  </div>
+</div>
+
+<script>
+function openPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+// CATEGORY WALLPAPER SWITCH
+const categoryWallpapers = {
+  'Candy': 'https://i.postimg.cc/NGJssGxV/image.png',
+  'Chocolate': 'https://i.postimg.cc/P5BcK9Mj/image.png',
+  'Snacks': 'https://i.postimg.cc/9MWYmYBp/image.png',
+  'Drinks': 'https://i.postimg.cc/9MWYmYBp/image.png',
+  'Bundles': 'https://i.postimg.cc/9MWYmYBp/image.png'
+};
+
+document.querySelectorAll('.category').forEach(cat => {
+  cat.addEventListener('click', () => {
+    const wp = categoryWallpapers[cat.textContent];
+    if (wp) {
+      document.body.style.background = `url('${wp}') center/cover no-repeat fixed`;
+    }
+  });
+});
+
+</script>
+
+
+<!-- CANDY SPECIAL PAGE -->
+<div id="candyPage" class="page">
+
+  <!-- TRANSLUCENT ROTATING LOGO WINDOW -->
+  <div class="candy-window">
+    <img src="https://i.postimg.cc/NMbHfhN1/image.png" class="candy-logo">
+  </div>
+  <div class="title">CANDY ZONE</div>
+
+  <div class="faq-box" style="text-align:center; margin-top:40px; background:rgba(0,0,0,0.55);">
+    <h2>Welcome to the Candy Zone!</h2>
+    <p>candy surely not an drug store..</p>
+  </div>
+
+  <div class="products" style="margin-top:20px;">
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Purple Candy 7g</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>OG Kush Creme High Quality Hash 15g</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Ghost OG 15g</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>Blue Zkittlez 15g</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+  </div>
+</div>
+
+<script>
+// redirect to Candy special page
+const candyButton = [...document.querySelectorAll('.category')].find(c => c.textContent === 'Candy');
+candyButton.addEventListener('click', () => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('candyPage').classList.add('active');
+  document.body.style.background = "url('https://i.postimg.cc/NGJssGxV/image.png') center/cover no-repeat fixed";
+});
+</script>
+
+
+<!-- CHOCOLATE SPECIAL PAGE -->
+<div id="chocoPage" class="page">
+  <div class="title">CHOCOLATE ZONE</div>
+
+  <div class="choco-window">
+    <img src="https://i.postimg.cc/66jMYF9d/image.png" class="choco-logo">
+  </div>
+
+  $1<div class="card"><img src="https://via.placeholder.com/200"><h3>25g High Quality Cocaine</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>50g Pure Afghan Heroin #3</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>100g High Quality MDMA</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+    <div class="card"><img src="https://via.placeholder.com/200"><h3>50x 250ug LSD - Bicycle Go</h3><button onclick="location.href='mailto:Errorseller16@gmail.com'">Buy</button></div>
+  </div>
+</div>
+
+<style>
+  .choco-window {
+    position: fixed;
+    top: -220px;
+    right: -260px;
+    transform: scale(0.55);
+    opacity: 0;
+    width: 240px;
+    height: 240px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideDiagChoco 1.3s ease forwards;
+    z-index: 999;
+  }
+
+  @keyframes slideDiagChoco {
+    0% { top: -220px; right: -260px; opacity: 0; transform: scale(0.45); }
+    60% { top: 50px; right: 50px; opacity: 1; transform: scale(0.65); }
+    100% { top: 120px; right: 70px; opacity: 1; transform: scale(0.55); }
+  }
+
+  .choco-logo {
+    width: 80%;
+    animation: spinLogoChoco 12s linear infinite;
+  }
+
+  @keyframes spinLogoChoco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<script>
+// redirect to Chocolate special page
+const chocoButton = [...document.querySelectorAll('.category')].find(c => c.textContent === 'Chocolate');
+chocoButton.addEventListener('click', () => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('chocoPage').classList.add('active');
+  document.body.style.background = "url('https://i.postimg.cc/P5BcK9Mj/image.png') center/cover no-repeat fixed";
+});
+</script>
+
+</body>
+</html>
